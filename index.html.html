@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сөз әлемі — интерактивті платформа</title>
+<style>
+:root{--blue:#2563eb;--ink:#172554;--muted:#64748b;--bg:#f5f8ff;--line:#dbe5f5;--white:#fff;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#eaf2ff,#fff);padding:28px 18px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:auto}.brand{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:bold}
+h1{font-size:32px;margin:8px 0}h2{font-size:22px;margin:0 0 12px}p{line-height:1.55;color:#334155}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:12px;padding:11px 15px;background:#e7efff;color:#1e40af;font-weight:bold;cursor:pointer}
+button.active,button.primary{background:var(--blue);color:white}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1000px;margin:24px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 5px 18px #1e40af0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{padding:18px;border:1px solid var(--line);border-radius:15px;background:#fbfdff}
+.tile b{display:block;margin:8px 0}.muted{color:var(--muted);font-size:14px}
+.word{font-size:26px;font-weight:bold;color:var(--blue);letter-spacing:1px}
+.options{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.options button{background:#f1f5f9;color:#1e293b;border:1px solid var(--line)}
+.options button.chosen{background:#dbeafe;border-color:var(--blue)}
+.feedback{padding:12px;border-radius:12px;background:#eff6ff;margin-top:12px;line-height:1.5}
+input{padding:12px;border:1px solid var(--line);border-radius:10px;width:100%;font-size:16px}
+.progress{height:10px;background:#e2e8f0;border-radius:10px;overflow:hidden}.bar{height:100%;background:var(--blue);width:0%}
+.hidden{display:none}.big{font-size:36px;font-weight:bold;color:var(--blue)}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand">2-СЫНЫП · ҚАЗАҚ ТІЛІ</div><h1>СӨЗ ӘЛЕМІ</h1>
+<p>Түбір мен қосымшаны үйрен, тапсырма орында, өз нәтижеңді бақыла!</p>
+<nav>
+<button class="active" data-tab="home">Басты бет</button>
+<button data-tab="theory">Ережені үйрен</button>
+<button data-tab="practice">Тапсырмалар</button>
+<button data-tab="helper">ЖИ көмекшісі</button>
+<button data-tab="result">Менің нәтижем</button>
+</nav></div></header>
+<main>
+<section id="home" class="tab panel">
+<h2>Қош келдің, жас зерттеуші!</h2>
+<p>Бүгін біз сөздің құрамын зерттейміз. Әр тапсырманы өзің орында. Қиналсаң, көмекшіден ишара сұра.</p>
+<div class="grid">
+<div class="tile"><div class="word">А</div><b>1. Ережені түсін</b><span class="muted">Түбір мен қосымша туралы оқы.</span></div>
+<div class="tile"><div class="word">Ә</div><b>2. Жаттығу орында</b><span class="muted">Сөздерді талдап, қосымша таңда.</span></div>
+<div class="tile"><div class="word">Б</div><b>3. Көмек сұра</b><span class="muted">Қате жауабыңа түсіндірме ал.</span></div>
+<div class="tile"><div class="word">В</div><b>4. Нәтижеңді көр</b><span class="muted">Ұпайың мен деңгейіңді бақыла.</span></div>
+</div>
+<p class="muted">Оқу мақсаттары: 2.2.4.1 және 2.3.6.1. Негізгі тақырып: түбір мен қосымша.</p>
+</section>
+<section id="theory" class="tab panel hidden">
+<h2>Ережені үйрен</h2>
+<div class="tile"><b>Түбір дегеніміз не?</b><p>Түбір — сөздің негізгі мағыналы бөлігі. Мысалы: <b>көл</b>, <b>кітап</b>, <b>мектеп</b>.</p></div>
+<div class="tile" style="margin-top:12px"><b>Қосымша дегеніміз не?</b><p>Қосымша түбірге жалғанады. Мысалы: көл + дер = көлдер; кітап + тар = кітаптар; мектеп + ке = мектепке.</p></div>
+<div class="tile" style="margin-top:12px"><b>Есте сақта!</b><p>Сөзді талдағанда алдымен негізгі мағыналы бөлігін тап. Содан кейін оған жалғанған бөлікті анықта.</p></div>
+</section>
+<section id="practice" class="tab panel hidden">
+<h2>Тапсырмалар</h2><p class="muted">Әр дұрыс жауапқа 1 ұпай беріледі. Нәтижеңе қарай келесі тапсырманың деңгейі бейімделеді.</p>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<p id="level" class="muted">Деңгей: бастапқы</p>
+<div id="question" class="tile">
+<div class="muted" id="qcount">1-тапсырма</div><h2 id="qtext">«Көлдер» сөзінің түбірін тап.</h2>
+<div class="word" id="qword">КӨЛДЕР</div><div class="options" id="opts"></div>
+<div id="fb" class="feedback hidden"></div>
+<button id="next" class="primary" disabled>Келесі тапсырма</button>
+</div></section>
+<section id="helper" class="tab panel hidden">
+<h2>ЖИ көмекшісі</h2>
+<p>Сұрағыңды жаз немесе дайын сұрақтың бірін таңда. Бұл оқу прототипінде көмекші алдын ала дайындалған әдістемелік түсіндірмелермен жұмыс істейді. Нақты генеративті ЖИ-ге қосылмаған.</p>
+<div class="options">
+<button class="ask" data-q="Түбірді қалай табамын?">Түбірді қалай табамын?</button>
+<button class="ask" data-q="Қосымша деген не?">Қосымша деген не?</button>
+<button class="ask" data-q="Көлдер сөзін талдап бер.">«Көлдер» сөзін талда</button>
+</div>
+<input id="askinput" placeholder="Сұрағыңды осында жаз...">
+<div style="margin-top:10px"><button class="primary" id="askbtn">Сұрау</button></div>
+<div id="answer" class="feedback">Сәлем! Мен саған дайын жауапты жаттатпай, дұрыс жауапты өзің табуға көмектесемін.</div>
+</section>
+<section id="result" class="tab panel hidden">
+<h2>Менің нәтижем</h2>
+<div class="grid">
+<div class="tile"><div class="muted">Дұрыс жауап</div><div class="big" id="correct">0</div></div>
+<div class="tile"><div class="muted">Орындаған тапсырма</div><div class="big" id="done">0</div></div>
+<div class="tile"><div class="muted">Дәлдік</div><div class="big" id="percent">0%</div></div>
+</div>
+<div class="feedback" id="summary">Тапсырмаларды орындаған соң нәтижең осында көрсетіледі.</div>
+<button class="primary" onclick="resetAll()">Нәтижені қайта бастау</button>
+</section>
+</main>
+<footer>«Сөз әлемі» оқу прототипі · Мұғалімнің жетекшілігімен қолдануға арналған</footer>
+<script>
+const tasks=[
+{q:'«Көлдер» сөзінің түбірін тап.',w:'КӨЛДЕР',o:['көл','дер','көлдер'],a:'көл',why:'«Көл» — негізгі мағыналы бөлік, ал «-дер» — көптік жалғауы.'},
+{q:'«Мектепке» сөзіндегі қосымшаны тап.',w:'МЕКТЕПКЕ',o:['мектеп','-ке','мектепке'],a:'-ке',why:'«Мектеп» — түбір, «-ке» — барыс септік жалғауы.'},
+{q:'«Кітаптар» сөзін дұрыс бөл.',w:'КІТАПТАР',o:['кі + таптар','кітап + тар','кітаптар + 0'],a:'кітап + тар',why:'«Кітап» — түбір, «-тар» — көптік жалғауы.'},
+{q:'«Көлшіктер» сөзінің түбірін тап.',w:'КӨЛШІКТЕР',o:['көл','шік','тер'],a:'көл',why:'Негізгі мағына «көл» сөзінде сақталған. «-шік» және «-тер» — қосымшалар.'},
+{q:'Сөйлемді толықтыр: «Мектепте шахмат ___ бар».',w:'ҚОСЫМШАНЫ ТАҢДА',o:['үйірмесі','үйірмеге','үйірмеден'],a:'үйірмесі',why:'«Шахмат үйірмесі бар» — мағынасы мен грамматикалық құрылысы дұрыс сөйлем.'},
+{q:'«Шаңғы» сөзіне көптік жалғауын жалға.',w:'ШАҢҒЫ + ?',o:['лар','мен','ға'],a:'лар',why:'«Шаңғылар» — көпше түрі. Сөйлем: Балалар шаңғыларын алды.'}
+];
+let idx=0,correct=0,done=0,locked=false;
+const $=id=>document.getElementById(id);
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='result')updateResult();}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderTask(){let t=tasks[idx];locked=false;$('qcount').textContent=(idx+1)+'-тапсырма';$('qtext').textContent=t.q;$('qword').textContent=t.w;$('fb').classList.add('hidden');$('next').disabled=true;$('next').textContent=idx===tasks.length-1?'Нәтижені көру':'Келесі тапсырма';$('opts').innerHTML='';t.o.forEach(v=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>choose(v,b);$('opts').appendChild(b)});$('bar').style.width=(idx/tasks.length*100)+'%';$('level').textContent='Деңгей: '+(correct/done>=.8&&done>=2?'күрделі':done>=2&&correct/done<.5?'қайталау':'орта');}
+function choose(v,b){if(locked)return;locked=true;done++;let t=tasks[idx];let ok=v===t.a;if(ok)correct++;document.querySelectorAll('#opts button').forEach(x=>x.disabled=true);b.classList.add('chosen');$('fb').classList.remove('hidden');$('fb').innerHTML=(ok?'Дұрыс! Жарайсың! ':'Тағы бір рет ойланып көр! ')+t.why;$('next').disabled=false;updateResult();}
+$('next').onclick=()=>{if(idx<tasks.length-1){idx++;renderTask()}else{showTab('result');$('bar').style.width='100%'}};
+function updateResult(){let pct=done?Math.round(correct/done*100):0;$('correct').textContent=correct;$('done').textContent=done;$('percent').textContent=pct+'%';$('summary').textContent=done===0?'Тапсырмаларды орындаған соң нәтижең осында көрсетіледі.':pct>=80?'Өте жақсы! Күрделі тапсырмаларға дайынсың.':pct>=50?'Жақсы жұмыс! Тағы бірнеше мысалмен бекіт.':'Ережені қайта оқып, бастапқы тапсырмаларды қайтала.';}
+function resetAll(){idx=0;correct=0;done=0;renderTask();updateResult();showTab('practice')}
+renderTask();
+function helperAnswer(q){q=q.toLowerCase();if(q.includes('түбір'))return 'Түбірді табу үшін сөздің негізгі мағынасын сақтап тұрған бөлігін анықта. Мысалы, «көлдер» сөзінде «көл» — түбір. Өзің де «кітаптар» сөзінен түбірді тауып көр.';if(q.includes('қосымша'))return 'Қосымша түбірге жалғанады. Мысалы: көл + дер. «-дер» сөзіне көптік мағына қосып тұр. Енді «кітаптар» сөзіндегі қосымшаны тап.';if(q.includes('көлдер'))return '«Көлдер» сөзінде «көл» — түбір, «-дер» — көптік жалғауы. Алдымен түбірді айт, содан кейін қосымшаны ата.';return 'Сұрағыңды түсіндім. Ережені есіңе түсір: түбір — сөздің негізгі мағыналы бөлігі, қосымша түбірге жалғанады. Сөзді бөліктерге бөліп көр. Қажет болса, мұғалімнен бірге тексеруді сұра.'}
+function ask(q){$('answer').textContent=helperAnswer(q)}
+$('askbtn').onclick=()=>ask($('askinput').value);
+document.querySelectorAll('.ask').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+</script></body></html>
